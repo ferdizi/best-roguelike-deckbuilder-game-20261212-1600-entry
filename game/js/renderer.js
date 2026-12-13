@@ -26,11 +26,11 @@
     });
     return '<svg viewBox="0 0 1280 800" preserveAspectRatio="xMidYMid slice">' +
       '<defs>' +
-      '<radialGradient id="skyGlow" cx="50%" cy="16%" r="75%">' +
-      '<stop offset="0%" stop-color="#5a3420"/><stop offset="45%" stop-color="#33200f"/>' +
-      '<stop offset="100%" stop-color="#140c07"/></radialGradient>' +
+      '<radialGradient id="skyGlow" cx="50%" cy="14%" r="78%">' +
+      '<stop offset="0%" stop-color="#b57a42"/><stop offset="45%" stop-color="#7a4e2a"/>' +
+      '<stop offset="100%" stop-color="#3a2414"/></radialGradient>' +
       '<linearGradient id="peakShade" x1="0" y1="0" x2="0" y2="1">' +
-      '<stop offset="0%" stop-color="#4a2c1c"/><stop offset="100%" stop-color="#1e120b"/>' +
+      '<stop offset="0%" stop-color="#7a4e2e"/><stop offset="100%" stop-color="#3a2414"/>' +
       '</linearGradient>' +
       '<radialGradient id="lavaPool" cx="50%" cy="50%" r="50%">' +
       '<stop offset="0%" stop-color="#ff9a4a" stop-opacity=".85"/>' +
@@ -43,18 +43,18 @@
       '<circle cx="1032" cy="102" r="10" fill="#d9c69a" opacity=".7"/>' +
       '<circle cx="1072" cy="136" r="7" fill="#d9c69a" opacity=".6"/>' +
       '<path d="M640 66 L872 470 L408 470 Z" fill="url(#peakShade)"/>' +
-      '<path d="M640 66 L872 470 L640 470 Z" fill="#241610" opacity=".55"/>' +
+      '<path d="M640 66 L872 470 L640 470 Z" fill="#4a2e1a" opacity=".5"/>' +
       '<path d="M606 136 L640 66 L676 136 L656 122 L640 142 L622 120 Z" fill="#f3e2b3" opacity=".8"/>' +
       '<path d="M640 170 L622 258 L648 330 L628 430" stroke="#ff8a3c" stroke-width="7" fill="none" opacity=".9"/>' +
       '<path d="M640 170 L622 258 L648 330 L628 430" stroke="#ffd166" stroke-width="2.5" fill="none"/>' +
       '<path d="M560 300 L596 356 L584 440 M724 290 L694 360 L712 446" stroke="#e06a2c" stroke-width="5" fill="none" opacity=".7"/>' +
       '<ellipse cx="640" cy="492" rx="330" ry="46" fill="url(#lavaPool)"/>' +
-      '<path d="M0 560 L240 452 L470 560 L470 800 L0 800 Z" fill="#1a110a"/>' +
-      '<path d="M1280 548 L1046 446 L812 560 L812 800 L1280 800 Z" fill="#1a110a"/>' +
-      '<path d="M0 640 L1280 640 L1280 800 L0 800 Z" fill="#120b07"/>' +
+      '<path d="M0 560 L240 452 L470 560 L470 800 L0 800 Z" fill="#45301c"/>' +
+      '<path d="M1280 548 L1046 446 L812 560 L812 800 L1280 800 Z" fill="#45301c"/>' +
+      '<path d="M0 640 L1280 640 L1280 800 L0 800 Z" fill="#382412"/>' +
       '<ellipse cx="238" cy="668" rx="190" ry="30" fill="url(#lavaPool)"/>' +
       '<ellipse cx="1056" cy="656" rx="210" ry="32" fill="url(#lavaPool)"/>' +
-      '<g fill="#241610"><rect x="52" y="300" width="34" height="330" rx="5"/>' +
+      '<g fill="#45301c"><rect x="52" y="300" width="34" height="330" rx="5"/>' +
       '<rect x="38" y="282" width="62" height="24" rx="5"/>' +
       '<rect x="1194" y="286" width="34" height="344" rx="5"/>' +
       '<rect x="1180" y="268" width="62" height="24" rx="5"/></g>' +
@@ -355,9 +355,10 @@
       '<div class="stat">🪙 <b>' + run.gold + '</b></div>' +
       '<div class="stat">Floor <b>' + run.floor + '</b></div>' +
       '<div class="stat dim">' + esc(run.difficulty.name) + '</div>' +
+      (run.relics.length ? '<div class="relics-label">Relics</div>' : '') +
       '<div class="relic-row">' + relics + '</div>' +
       '<div class="spacer"></div>' +
-      '<button class="bar-btn" data-action="view-deck">Deck (' + run.deck.length + ')</button>' +
+      '<button class="bar-btn" data-action="view-deck">DECK (' + run.deck.length + ')</button>' +
       '<button class="bar-btn" data-action="toggle-mute">' +
         (AD.isMuted() ? '🔇 Sound off' : '🔊 Sound on') + '</button>' +
       '</div>';
@@ -401,7 +402,7 @@
         '</div><div><div class="relic-entry-name">' + esc(r.name) + '</div>' +
         '<div class="relic-entry-text">' + esc(r.text) + '</div></div></div>';
     }).join('');
-    return '<div class="relic-panel"><div class="relic-panel-title">Relics</div>' +
+    return '<div class="relic-panel"><div class="relic-panel-title">★ Relics ★</div>' +
       rows + '</div>';
   }
 
@@ -451,6 +452,7 @@
         ' data-action="target-enemy" data-index="' + i + '">' +
         (foe.elite ? '<div class="elite-crown">♛ ELITE</div>' : '') +
         '<div class="intent ' + intent.cls + '">' +
+          '<span class="intent-tag">Intent</span>' +
           '<span class="intent-icon">' + intent.icon + '</span>' +
           '<span class="intent-num">' + intent.num + '</span>' +
           '<span class="intent-label">' + esc(intent.label) + '</span></div>' +
@@ -492,7 +494,7 @@
           '<span>cards this turn</span></div>' : '') +
       '<div class="pile draw-pile" data-action="view-pile" data-index="draw">' +
         '<div class="pile-stack">♨<div class="pile-count">' + c.drawPile.length + '</div></div>' +
-        '<div class="pile-label">Draw Pile</div></div>' +
+        '<div class="pile-label">Deck · Draw</div></div>' +
       '<div class="hand">' + cards + '</div>' +
       '<div class="pile discard-pile" data-action="view-pile" data-index="discard">' +
         '<div class="pile-stack">✕<div class="pile-count">' + c.discardPile.length + '</div></div>' +
@@ -501,8 +503,9 @@
         (ui.busy || c.over ? ' disabled' : '') + '>End Turn</button>' +
       '<div class="combat-hint">' +
         (ui.selectedCard !== null && ui.selectedCard !== undefined
-          ? 'Choose a target — click an enemy, or press Esc to cancel'
-          : 'Turn ' + c.turn + ' · click a card to play it · E ends the turn') +
+          ? '<b>Hand</b> · Choose a target — click an enemy, or press Esc to cancel'
+          : '<b>Your Hand</b> · Turn ' + c.turn +
+            ' · click a card to play it · E ends the turn') +
       '</div></div>';
     return html;
   }
@@ -523,9 +526,9 @@
         var open = run.currentNodeId === node.id ||
           (run.currentNodeId === null && node.row === 0);
         lines += '<line x1="' + a.x + '" y1="' + a.y + '" x2="' + b.x + '" y2="' + b.y +
-          '" stroke="' + (walked ? '#7fae4c' : open ? 'rgba(233,196,106,.85)' : 'rgba(168,140,100,.4)') +
-          '" stroke-width="' + (walked || open ? 4 : 2.5) +
-          '" stroke-dasharray="' + (walked ? 'none' : '7 7') + '"/>';
+          '" stroke="' + (walked ? '#9ed45e' : open ? 'rgba(255,209,102,.95)' : 'rgba(255,224,176,.55)') +
+          '" stroke-width="' + (walked || open ? 5 : 3.5) +
+          '" stroke-dasharray="' + (walked ? 'none' : '8 7') + '"/>';
       });
     });
     var nodes = map.nodes.map(function (node) {
@@ -552,13 +555,13 @@
 
     return topbarHtml(run, ui) +
       '<div class="map-screen">' +
-      '<div class="map-title">The Burning Mountain</div>' +
-      '<div class="map-sub">Choose your road. Every path ends at the throne.</div>' +
+      '<div class="map-title">Map · The Burning Mountain</div>' +
+      '<div class="map-sub">Choose your road up the map. Every path ends at the throne.</div>' +
       '<div class="floor-tag"><div class="floor-num">' + run.floor + '</div>' +
         '<div class="floor-label">Floor</div></div>' +
       '<div class="map-board"><svg class="links" viewBox="0 0 888 660">' + lines +
         '</svg>' + nodes + '</div>' +
-      '<div class="map-legend"><h3>The Road</h3>' + legend + '</div>' +
+      '<div class="map-legend"><h3>Map Legend</h3>' + legend + '</div>' +
       '</div>';
   }
 
@@ -569,14 +572,14 @@
       return cardHtml(entry, { cls: 'big', action: 'draft-card', index: i });
     }).join('');
     var relicLine = r.relicId
-      ? '<div class="panel-sub">Relic claimed: <b>' +
+      ? '<div class="panel-sub">★ Relic claimed: <b>' +
         esc(AD.relicById(r.relicId).name) + '</b> — ' +
         esc(AD.relicById(r.relicId).text) + '</div>' : '';
     return topbarHtml(run, ui) +
       '<div class="panel-screen">' +
-      '<div class="panel-title">Victory</div>' +
+      '<div class="panel-title">Victory!</div>' +
       '<div class="panel-sub">Spoils: <b>' + r.gold + ' gold</b>. ' +
-        'Choose a card for your deck.</div>' + relicLine +
+        'Choose 1 card to add to your <b>DECK</b>.</div>' + relicLine +
       '<div class="draft-row">' + cards + '</div>' +
       '<div class="panel-actions">' +
         '<button class="ghost-btn" data-action="skip-draft">Skip — take 15 gold</button>' +

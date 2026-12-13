@@ -4,8 +4,8 @@
 [![rank](https://make.fun/badge/best-roguelike-deckbuilder-game-20261212-1600/ferdizi/best-roguelike-deckbuilder-game-20261212-1600-entry/rank.svg)](https://make.fun/bounty/best-roguelike-deckbuilder-game-20261212-1600)
 [![reward](https://make.fun/badge/best-roguelike-deckbuilder-game-20261212-1600/ferdizi/best-roguelike-deckbuilder-game-20261212-1600-entry/reward.svg)](https://make.fun/bounty/best-roguelike-deckbuilder-game-20261212-1600)
 
-A dark-fantasy roguelike deckbuilder that runs in the browser with no
-build step and no network: climb a branching map of burning rooms, fight
+A bright ember-dawn roguelike deckbuilder that runs in the browser with
+no build step and no network: climb a branching map of burning rooms, fight
 turn-based card battles against enemies whose intents are telegraphed a
 turn ahead, draft a new card after every victory, gather relics, rest at
 campfires, trade at the ash market, and kill the Ashen King at the top.
@@ -41,6 +41,9 @@ Vulnerable amplifies, Weak blunts.
 - A code-drawn burning-mountain backdrop, layered SVG figures with
   ground shadows, slash and damage-number hit effects, and
   synthesized WebAudio sound; no external assets
+- Oversized, explicitly labelled UI (DECK, YOUR HAND, ENERGY, enemy
+  INTENT pills, MAP legend, RELICS panel) in a warm high-contrast
+  palette that stays readable at a glance, even shrunk small
 
 ## Layout
 
