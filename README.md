@@ -34,8 +34,13 @@ Vulnerable amplifies, Weak blunts.
   Cinders, and the Ashen King, who enrages below half health
 - A seeded branching map: battles, elites, campfires, shops, events,
   and the throne room that ends the run
-- 8 relics, a gold economy, card removal, three difficulty tiers
-- Code-drawn SVG art and synthesized WebAudio sound; no external assets
+- 8 relics shown in a readable side panel, a gold economy, card
+  removal, three difficulty tiers
+- A combo counter tracks cards played each turn; rarity frames glow
+  silver for uncommon and gold for rare; elites wear a crown banner
+- A code-drawn burning-mountain backdrop, layered SVG figures with
+  ground shadows, slash and damage-number hit effects, and
+  synthesized WebAudio sound; no external assets
 
 ## Layout
 

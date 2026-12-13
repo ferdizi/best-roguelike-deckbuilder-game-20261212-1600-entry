@@ -17,6 +17,7 @@
     hitIndex: null,
     lungeIndex: null,
     playerLunge: false,
+    staticFx: null,
     eventResult: null,
     overlayCards: null,
     overlayTitle: '',
@@ -28,6 +29,7 @@
   var overlay = document.getElementById('overlay');
   var fxLayer = document.getElementById('fx-layer');
   var stage = document.getElementById('stage');
+  document.getElementById('backdrop').innerHTML = AD.render.backdrop();
 
   function fitStage() {
     var scale = Math.min(window.innerWidth / 1280, window.innerHeight / 800);
@@ -161,6 +163,7 @@
   function tryPlayCard(handIndex, targetIndex) {
     var run = ui.run;
     if (ui.busy || ui.screen !== 'combat') return;
+    ui.staticFx = null;
     var combat = run.combat;
     var entry = combat.hand[handIndex];
     if (!entry) return;
@@ -193,6 +196,7 @@
     var run = ui.run;
     if (ui.busy || ui.screen !== 'combat' || run.combat.over) return;
     ui.busy = true;
+    ui.staticFx = null;
     ui.selectedCard = null;
     ui.raisedCard = null;
     showBanner('Enemy Turn');
@@ -474,10 +478,17 @@
     c.energy = 3;
     c.playerBlock = 9;
     c.playerStr = 1;
+    c.powers = [{ kind: 'thorns', n: 3 }];
+    c.cardsThisTurn = 2;
     c.turn = 3;
     ui.run = run;
     ui.screen = 'combat';
     ui.raisedCard = 1;
+    ui.staticFx = [
+      { slash: true, x: 726, y: 196 },
+      { text: '-14', x: 846, y: 164 },
+      { text: '-6', cls: 'hurt', x: 1136, y: 196 }
+    ];
     render();
   }
 
@@ -503,10 +514,15 @@
     c.playerBlock = 12;
     c.playerStr = 2;
     c.powers = [{ kind: 'thorns', n: 3 }];
+    c.cardsThisTurn = 3;
     c.turn = 4;
     ui.run = run;
     ui.screen = 'combat';
     ui.raisedCard = 3;
+    ui.staticFx = [
+      { slash: true, x: 880, y: 210 },
+      { text: '-22', x: 1004, y: 180 }
+    ];
     render();
   }
 

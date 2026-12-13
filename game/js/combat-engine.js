@@ -43,7 +43,7 @@
       enemies: ids.map(function (id) { return makeEnemy(run, id); }),
       drawPile: shuffle(run.deck.slice(), run.rng),
       hand: [], discardPile: [], exhaustPile: [],
-      energy: 3, maxEnergy: 3, turn: 1,
+      energy: 3, maxEnergy: 3, turn: 1, cardsThisTurn: 0,
       playerBlock: AD.hasRelic(run, 'iron-plating') ? 8 : 0,
       playerStr: AD.hasRelic(run, 'war-drum') ? 1 : 0,
       playerWeak: 0, playerVuln: 0, playerBurn: 0,
@@ -153,6 +153,7 @@
     var entry = combat.hand[handIndex];
     var card = AD.resolveCard(entry);
     combat.energy -= card.cost;
+    combat.cardsThisTurn++;
     combat.hand.splice(handIndex, 1);
     events.push({ type: 'play', card: card });
 
@@ -276,6 +277,7 @@
     });
 
     combat.turn++;
+    combat.cardsThisTurn = 0;
     combat.playerBlock = 0;
     combat.energy = combat.maxEnergy;
     if (combat.playerBurn > 0) {

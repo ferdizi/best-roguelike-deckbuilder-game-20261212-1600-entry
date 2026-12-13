@@ -12,19 +12,86 @@
   /* ---------- code-drawn art ---------- */
   var INK = '#1d120a', EMBER = '#e06a2c', GOLD = '#e9c46a', PALE = '#e8dcc0';
 
+  /* The burning mountain behind every screen: moon, lava-cracked peak,
+     ruined pillars, ember drift. Drawn once into #backdrop. */
+  function backdropSvg() {
+    var embers = '';
+    var spots = [[120, 300], [210, 210], [330, 380], [430, 160], [540, 300],
+      [640, 120], [730, 260], [840, 180], [940, 340], [1040, 220],
+      [1140, 310], [180, 470], [480, 450], [790, 440], [1080, 470],
+      [280, 120], [990, 110], [600, 400], [90, 180], [1200, 160]];
+    spots.forEach(function (s, i) {
+      embers += '<circle cx="' + s[0] + '" cy="' + s[1] + '" r="' +
+        (2 + (i % 3)) + '" fill="#ffb066" opacity="' + (0.35 + (i % 4) * 0.14) + '"/>';
+    });
+    return '<svg viewBox="0 0 1280 800" preserveAspectRatio="xMidYMid slice">' +
+      '<defs>' +
+      '<radialGradient id="skyGlow" cx="50%" cy="16%" r="75%">' +
+      '<stop offset="0%" stop-color="#5a3420"/><stop offset="45%" stop-color="#33200f"/>' +
+      '<stop offset="100%" stop-color="#140c07"/></radialGradient>' +
+      '<linearGradient id="peakShade" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0%" stop-color="#4a2c1c"/><stop offset="100%" stop-color="#1e120b"/>' +
+      '</linearGradient>' +
+      '<radialGradient id="lavaPool" cx="50%" cy="50%" r="50%">' +
+      '<stop offset="0%" stop-color="#ff9a4a" stop-opacity=".85"/>' +
+      '<stop offset="60%" stop-color="#e06a2c" stop-opacity=".4"/>' +
+      '<stop offset="100%" stop-color="#e06a2c" stop-opacity="0"/></radialGradient>' +
+      '</defs>' +
+      '<rect width="1280" height="800" fill="url(#skyGlow)"/>' +
+      '<circle cx="1052" cy="118" r="52" fill="#f3e2b3" opacity=".9"/>' +
+      '<circle cx="1052" cy="118" r="78" fill="#f3e2b3" opacity=".14"/>' +
+      '<circle cx="1032" cy="102" r="10" fill="#d9c69a" opacity=".7"/>' +
+      '<circle cx="1072" cy="136" r="7" fill="#d9c69a" opacity=".6"/>' +
+      '<path d="M640 66 L872 470 L408 470 Z" fill="url(#peakShade)"/>' +
+      '<path d="M640 66 L872 470 L640 470 Z" fill="#241610" opacity=".55"/>' +
+      '<path d="M606 136 L640 66 L676 136 L656 122 L640 142 L622 120 Z" fill="#f3e2b3" opacity=".8"/>' +
+      '<path d="M640 170 L622 258 L648 330 L628 430" stroke="#ff8a3c" stroke-width="7" fill="none" opacity=".9"/>' +
+      '<path d="M640 170 L622 258 L648 330 L628 430" stroke="#ffd166" stroke-width="2.5" fill="none"/>' +
+      '<path d="M560 300 L596 356 L584 440 M724 290 L694 360 L712 446" stroke="#e06a2c" stroke-width="5" fill="none" opacity=".7"/>' +
+      '<ellipse cx="640" cy="492" rx="330" ry="46" fill="url(#lavaPool)"/>' +
+      '<path d="M0 560 L240 452 L470 560 L470 800 L0 800 Z" fill="#1a110a"/>' +
+      '<path d="M1280 548 L1046 446 L812 560 L812 800 L1280 800 Z" fill="#1a110a"/>' +
+      '<path d="M0 640 L1280 640 L1280 800 L0 800 Z" fill="#120b07"/>' +
+      '<ellipse cx="238" cy="668" rx="190" ry="30" fill="url(#lavaPool)"/>' +
+      '<ellipse cx="1056" cy="656" rx="210" ry="32" fill="url(#lavaPool)"/>' +
+      '<g fill="#241610"><rect x="52" y="300" width="34" height="330" rx="5"/>' +
+      '<rect x="38" y="282" width="62" height="24" rx="5"/>' +
+      '<rect x="1194" y="286" width="34" height="344" rx="5"/>' +
+      '<rect x="1180" y="268" width="62" height="24" rx="5"/></g>' +
+      '<g stroke="#e06a2c" stroke-width="3" opacity=".55">' +
+      '<path d="M58 360 L80 430 M1200 350 L1222 428"/></g>' +
+      '<g fill="#2c1a0e"><path d="M150 630 L196 560 L238 630 Z"/>' +
+      '<path d="M1010 636 L1062 552 L1110 636 Z"/>' +
+      '<path d="M330 652 L366 596 L402 652 Z"/></g>' +
+      embers +
+      '</svg>';
+  }
+
   function figureSvg(art) {
     var body = {
       player:
-        '<path d="M100 26 L128 78 L138 218 L62 218 L72 78 Z" fill="#33241a"/>' +
-        '<path d="M100 26 L128 78 L122 218 L78 218 L72 78 Z" fill="#453020"/>' +
-        '<circle cx="100" cy="52" r="21" fill="#0f0a06"/>' +
-        '<circle cx="93" cy="52" r="3.2" fill="' + EMBER + '"/><circle cx="107" cy="52" r="3.2" fill="' + EMBER + '"/>' +
-        '<path d="M70 96 L34 150 L44 158 L76 116 Z" fill="#2a1c11"/>' +
-        '<rect x="24" y="146" width="22" height="30" rx="5" fill="#241610" stroke="' + GOLD + '" stroke-width="3"/>' +
-        '<circle cx="35" cy="161" r="7" fill="' + EMBER + '"/>' +
-        '<path d="M128 96 L168 60 L176 68 L140 118 Z" fill="#2a1c11"/>' +
-        '<path d="M168 60 L196 14 L204 20 L178 70 Z" fill="#cfd6da"/>' +
-        '<path d="M62 218 L138 218 L146 234 L54 234 Z" fill="#1d120a"/>',
+        '<path d="M100 18 L134 74 L148 222 L52 222 L66 74 Z" fill="#2a1c11"/>' +
+        '<path d="M100 18 L134 74 L140 222 L96 222 L92 66 Z" fill="#4a3220"/>' +
+        '<path d="M66 74 L52 222 L74 222 L80 92 Z" fill="#5d4128"/>' +
+        '<path d="M100 18 Q128 34 126 62 Q112 48 100 48 Q88 48 74 62 Q72 34 100 18 Z" fill="#6b4a2c"/>' +
+        '<circle cx="100" cy="54" r="20" fill="#0d0805"/>' +
+        '<circle cx="92" cy="54" r="3.6" fill="#ffb066"/><circle cx="108" cy="54" r="3.6" fill="#ffb066"/>' +
+        '<path d="M78 84 Q100 96 122 84 L126 104 Q100 116 74 104 Z" fill="#8f2f10"/>' +
+        '<path d="M74 104 L60 150 L72 156 L84 116 Z" fill="#7e2a0e"/>' +
+        '<rect x="76" y="146" width="52" height="13" rx="4" fill="#1d120a"/>' +
+        '<rect x="94" y="147" width="15" height="11" rx="2" fill="' + GOLD + '"/>' +
+        '<path d="M88 118 L84 146 M112 118 L116 146" stroke="#2a1c11" stroke-width="5"/>' +
+        '<path d="M68 96 L28 152 L40 162 L78 118 Z" fill="#33241a"/>' +
+        '<circle cx="35" cy="168" r="21" fill="#ffb066" opacity=".28"/>' +
+        '<rect x="22" y="150" width="26" height="36" rx="6" fill="#241610" stroke="' + GOLD + '" stroke-width="3.5"/>' +
+        '<circle cx="35" cy="168" r="9" fill="' + EMBER + '"/>' +
+        '<circle cx="35" cy="168" r="4.5" fill="#ffd166"/>' +
+        '<path d="M130 94 L172 54 L182 64 L142 118 Z" fill="#33241a"/>' +
+        '<path d="M172 54 L202 4 L212 12 L184 66 Z" fill="#e6edf2"/>' +
+        '<path d="M172 54 L202 4 L206 8 L180 60 Z" fill="#ffffff"/>' +
+        '<path d="M164 66 L188 52" stroke="' + GOLD + '" stroke-width="6"/>' +
+        '<path d="M52 222 L148 222 L158 238 L42 238 Z" fill="#160e08"/>' +
+        '<path d="M66 222 L70 196 M100 222 L100 192 M134 222 L130 196" stroke="#1d120a" stroke-width="5"/>',
       imp:
         '<path d="M100 88 L140 150 L128 226 L72 226 L60 150 Z" fill="#5a2c18"/>' +
         '<circle cx="100" cy="74" r="34" fill="#6e371e"/>' +
@@ -36,24 +103,39 @@
         '<path d="M128 220 Q176 226 184 188" stroke="#3a1e10" stroke-width="9" fill="none"/>' +
         '<path d="M184 188 L172 168 L196 172 Z" fill="' + EMBER + '"/>',
       hound:
-        '<ellipse cx="104" cy="168" rx="74" ry="42" fill="#4c4438"/>' +
-        '<path d="M158 140 L206 112 L214 142 L182 172 Z" fill="#5d5344"/>' +
-        '<path d="M206 112 L228 128 L210 146 Z" fill="#3a332a"/>' +
-        '<circle cx="192" cy="130" r="5" fill="#ffd166"/>' +
-        '<path d="M196 150 L202 164 L208 150 L214 164 L218 148 L196 144 Z" fill="#e8e2d2"/>' +
-        '<path d="M52 196 L44 234 L62 234 L68 202 Z" fill="#3a332a"/>' +
-        '<path d="M132 196 L126 234 L144 234 L148 202 Z" fill="#3a332a"/>' +
-        '<path d="M36 150 Q6 128 14 96" stroke="#4c4438" stroke-width="11" fill="none"/>' +
-        '<path d="M70 128 L84 104 L96 128 L110 102 L122 128" stroke="#d8cfb8" stroke-width="7" fill="none"/>',
+        '<path d="M34 146 Q2 122 12 84" stroke="#3a332a" stroke-width="13" fill="none"/>' +
+        '<path d="M12 84 L2 62 L24 70 Z" fill="#d8cfb8"/>' +
+        '<ellipse cx="102" cy="166" rx="78" ry="46" fill="#453b2e"/>' +
+        '<ellipse cx="96" cy="156" rx="66" ry="36" fill="#5d5040"/>' +
+        '<path d="M62 132 Q74 168 62 202 M88 126 Q100 166 88 206 M114 128 Q124 166 114 204" stroke="#d8cfb8" stroke-width="6" fill="none" opacity=".85"/>' +
+        '<path d="M58 126 L72 94 L86 124 L102 90 L116 124 L132 96 L142 128" stroke="#e8e2d2" stroke-width="9" fill="none"/>' +
+        '<path d="M150 128 L204 98 L220 134 L184 176 L148 168 Z" fill="#66563f"/>' +
+        '<path d="M204 98 L236 120 L216 150 L196 138 Z" fill="#453b2e"/>' +
+        '<path d="M168 112 L160 82 L186 100 Z" fill="#3a332a"/>' +
+        '<circle cx="196" cy="122" r="6.5" fill="#ffd166"/>' +
+        '<circle cx="196" cy="122" r="3" fill="#8f2415"/>' +
+        '<path d="M196 146 L204 166 L212 146 L220 164 L226 142 L194 138 Z" fill="#f3eedd"/>' +
+        '<path d="M188 168 Q206 178 222 162" stroke="#8f2415" stroke-width="6" fill="none"/>' +
+        '<path d="M48 198 L38 238 L60 238 L66 204 Z" fill="#332b21"/>' +
+        '<path d="M130 198 L122 238 L146 238 L150 204 Z" fill="#332b21"/>' +
+        '<path d="M38 238 L28 238 M60 238 L52 228 M122 238 L112 238" stroke="#d8cfb8" stroke-width="6"/>',
       cultist:
-        '<path d="M100 30 L136 96 L146 228 L54 228 L64 96 Z" fill="#2e2438"/>' +
-        '<path d="M100 30 L136 96 L128 228 L72 228 L64 96 Z" fill="#3d3050"/>' +
-        '<circle cx="100" cy="66" r="24" fill="#120d18"/>' +
-        '<circle cx="91" cy="66" r="3.4" fill="#b07fd4"/><circle cx="109" cy="66" r="3.4" fill="#b07fd4"/>' +
-        '<path d="M64 120 L26 168 L38 178 L72 142 Z" fill="#241b30"/>' +
-        '<path d="M136 120 L174 168 L162 178 L128 142 Z" fill="#241b30"/>' +
-        '<circle cx="100" cy="150" r="13" fill="none" stroke="#b07fd4" stroke-width="4"/>' +
-        '<path d="M100 137 L100 163 M87 150 L113 150" stroke="#b07fd4" stroke-width="4"/>',
+        '<path d="M100 16 L142 88 L154 232 L46 232 L58 88 Z" fill="#241b30"/>' +
+        '<path d="M100 16 L142 88 L146 232 L96 232 L92 70 Z" fill="#45345e"/>' +
+        '<path d="M58 88 L46 232 L68 232 L74 100 Z" fill="#574372"/>' +
+        '<path d="M100 16 Q132 36 128 70 Q114 54 100 54 Q86 54 72 70 Q68 36 100 16 Z" fill="#5d4878"/>' +
+        '<circle cx="100" cy="62" r="22" fill="#0e0a14"/>' +
+        '<circle cx="91" cy="62" r="4" fill="#d9a8ff"/><circle cx="109" cy="62" r="4" fill="#d9a8ff"/>' +
+        '<path d="M84 92 Q100 102 116 92 L120 112 Q100 122 80 112 Z" fill="#2e2438"/>' +
+        '<path d="M62 116 L18 172 L32 184 L72 140 Z" fill="#2e2438"/>' +
+        '<path d="M138 116 L182 66 L194 76 L150 138 Z" fill="#2e2438"/>' +
+        '<path d="M182 66 L206 26 L214 32 L194 76 Z" fill="#e6edf2"/>' +
+        '<path d="M174 78 L198 64" stroke="#b07fd4" stroke-width="6"/>' +
+        '<circle cx="100" cy="156" r="24" fill="#b07fd4" opacity=".22"/>' +
+        '<circle cx="100" cy="156" r="16" fill="none" stroke="#d9a8ff" stroke-width="5"/>' +
+        '<path d="M100 140 L100 172 M84 156 L116 156" stroke="#d9a8ff" stroke-width="5"/>' +
+        '<path d="M46 232 L60 206 L74 232 L88 208 L100 232 L114 208 L128 232 L140 206 L154 232 Z" fill="#1a1322"/>' +
+        '<path d="M78 196 Q84 182 78 170 M122 196 Q116 182 122 170" stroke="#b07fd4" stroke-width="5" fill="none" opacity=".8"/>',
       rat:
         '<ellipse cx="98" cy="182" rx="70" ry="38" fill="#55483a"/>' +
         '<path d="M152 162 L206 182 L154 202 Z" fill="#66563f"/>' +
@@ -124,21 +206,41 @@
         '<path d="M84 140 L116 140 L110 196 L90 196 Z" fill="#2c2225" stroke="' + EMBER + '" stroke-width="3"/>' +
         '<circle cx="100" cy="164" r="9" fill="' + EMBER + '"/>',
       king:
-        '<path d="M110 84 L168 150 L182 262 L38 262 L52 150 Z" fill="#2c1e24"/>' +
-        '<path d="M110 84 L168 150 L158 262 L62 262 L52 150 Z" fill="#3d2a32"/>' +
-        '<circle cx="110" cy="66" r="30" fill="#c9b8a3"/>' +
-        '<path d="M78 52 L84 16 L100 40 L110 8 L122 40 L138 16 L144 52 Z" fill="' + GOLD + '"/>' +
-        '<circle cx="99" cy="66" r="4" fill="#8f2415"/><circle cx="121" cy="66" r="4" fill="#8f2415"/>' +
-        '<path d="M96 88 Q110 80 124 88" stroke="#5a4632" stroke-width="5" fill="none"/>' +
-        '<path d="M168 140 L216 84" stroke="#6b4d26" stroke-width="9"/>' +
-        '<circle cx="222" cy="74" r="17" fill="' + EMBER + '"/>' +
-        '<circle cx="222" cy="74" r="8" fill="#ffd166"/>' +
-        '<path d="M84 150 L136 150 L128 226 L92 226 Z" fill="#24161c" stroke="' + GOLD + '" stroke-width="3.5"/>' +
-        '<path d="M110 162 L124 190 L110 214 L96 190 Z" fill="' + EMBER + '"/>'
+        '<path d="M110 78 L186 150 L204 266 L16 266 L34 150 Z" fill="#1e1218"/>' +
+        '<path d="M110 78 L170 146 L182 266 L38 266 L50 146 Z" fill="#3d2a32"/>' +
+        '<path d="M110 78 L170 146 L176 266 L108 266 L104 120 Z" fill="#523844"/>' +
+        '<path d="M50 146 L38 266 L62 266 L68 158 Z" fill="#63454f"/>' +
+        '<path d="M62 108 Q110 132 158 108 L166 140 Q110 164 54 140 Z" fill="#e8dcc0"/>' +
+        '<path d="M62 108 Q110 132 158 108 L160 122 Q110 146 60 122 Z" fill="#c9b48a"/>' +
+        '<circle cx="110" cy="70" r="31" fill="#d8c2a8"/>' +
+        '<path d="M86 88 Q110 118 134 88 L128 128 Q110 140 92 128 Z" fill="#8a7a68"/>' +
+        '<path d="M94 104 Q110 122 126 104" stroke="#6b5a48" stroke-width="5" fill="none"/>' +
+        '<path d="M76 56 L82 10 L100 40 L110 2 L122 40 L140 10 L146 56 Z" fill="' + GOLD + '"/>' +
+        '<path d="M76 56 L146 56 L144 68 L78 68 Z" fill="#b8860b"/>' +
+        '<circle cx="110" cy="34" r="7" fill="#a8232a"/><circle cx="90" cy="46" r="5" fill="#7a4a8f"/>' +
+        '<circle cx="130" cy="46" r="5" fill="#3d7a96"/>' +
+        '<circle cx="98" cy="72" r="4.4" fill="#c22e1c"/><circle cx="122" cy="72" r="4.4" fill="#c22e1c"/>' +
+        '<path d="M88 62 L104 66 M132 62 L116 66" stroke="#5a4632" stroke-width="5"/>' +
+        '<path d="M166 142 L218 78" stroke="#6b4d26" stroke-width="10"/>' +
+        '<circle cx="226" cy="66" r="30" fill="#ffb066" opacity=".3"/>' +
+        '<circle cx="226" cy="66" r="19" fill="' + EMBER + '"/>' +
+        '<circle cx="226" cy="66" r="9" fill="#ffd166"/>' +
+        '<path d="M52 150 L14 214 L30 226 L66 176 Z" fill="#2c1e24"/>' +
+        '<path d="M82 158 L138 158 L130 238 L90 238 Z" fill="#24161c" stroke="' + GOLD + '" stroke-width="4"/>' +
+        '<path d="M110 170 L128 202 L110 230 L92 202 Z" fill="' + EMBER + '"/>' +
+        '<path d="M110 182 L120 202 L110 220 L100 202 Z" fill="#ffd166"/>' +
+        '<path d="M38 266 L182 266 L194 282 L26 282 Z" fill="#140b0f"/>'
     };
     var inner = body[art] || body.imp;
-    var vb = art === 'king' ? '0 0 240 272' : '0 0 200 244';
-    return '<svg viewBox="' + vb + '" xmlns="http://www.w3.org/2000/svg">' + inner + '</svg>';
+    var vb = art === 'king' ? '0 0 264 288' : '0 0 200 244';
+    var shadow = art === 'king'
+      ? '<ellipse cx="112" cy="282" rx="96" ry="10" fill="#000" opacity=".5"/>'
+      : '<ellipse cx="100" cy="238" rx="76" ry="9" fill="#000" opacity=".5"/>';
+    if (art === 'hound') {
+      inner = '<g transform="translate(-14 20) scale(0.9)">' + inner + '</g>';
+    }
+    return '<svg viewBox="' + vb + '" xmlns="http://www.w3.org/2000/svg">' +
+      shadow + inner + '</svg>';
   }
 
   var MOTIFS = {
@@ -182,7 +284,7 @@
   function cardHtml(entry, opts) {
     opts = opts || {};
     var card = AD.resolveCard(entry);
-    var cls = 'card ' + card.type + (card.rarity === 'rare' ? ' rare' : '') +
+    var cls = 'card ' + card.type + ' rarity-' + card.rarity +
       (opts.cls ? ' ' + opts.cls : '') +
       (opts.unplayable ? ' unplayable' : '') +
       (opts.selected ? ' selected' : '');
@@ -284,10 +386,39 @@
 
   /* ---------- combat ---------- */
   function enemyLeft(index, count, boss) {
-    if (boss) return 800;
-    if (count === 1) return 860;
-    if (count === 2) return index === 0 ? 690 : 960;
-    return [560, 820, 1050][index] || 860;
+    if (boss) return 772;
+    if (count === 1) return 836;
+    if (count === 2) return index === 0 ? 668 : 972;
+    return [528, 782, 1036][index] || 836;
+  }
+
+  /* Relics as a readable side panel, not just topbar chips. */
+  function relicPanelHtml(run) {
+    if (!run.relics.length) return '';
+    var rows = run.relics.map(function (id) {
+      var r = AD.relicById(id);
+      return '<div class="relic-entry"><div class="relic-entry-icon">' + r.icon +
+        '</div><div><div class="relic-entry-name">' + esc(r.name) + '</div>' +
+        '<div class="relic-entry-text">' + esc(r.text) + '</div></div></div>';
+    }).join('');
+    return '<div class="relic-panel"><div class="relic-panel-title">Relics</div>' +
+      rows + '</div>';
+  }
+
+  /* Posed hit effects for the demo states: slash + damage numbers,
+     the same shapes animateEvents floats during real play. */
+  function staticFxHtml(ui) {
+    if (!ui.staticFx) return '';
+    return ui.staticFx.map(function (fx) {
+      if (fx.slash) {
+        return '<div class="slash-fx" style="left:' + fx.x + 'px;top:' + fx.y + 'px">' +
+          '<svg viewBox="0 0 160 160"><path d="M18 140 Q80 60 146 14" stroke="#fff3d6" stroke-width="13" fill="none" opacity=".9"/>' +
+          '<path d="M30 148 Q86 76 140 34" stroke="#ffb066" stroke-width="7" fill="none"/>' +
+          '<path d="M146 14 L118 22 L134 40 Z" fill="#fff3d6"/></svg></div>';
+      }
+      return '<div class="float-num static ' + (fx.cls || '') +
+        '" style="left:' + fx.x + 'px;top:' + fx.y + 'px">' + esc(fx.text) + '</div>';
+    }).join('');
   }
 
   function combatHtml(run, ui) {
@@ -295,8 +426,9 @@
     var html = topbarHtml(run, ui);
     html += '<div class="battlefield' + (ui.shake ? ' shake' : '') + '">';
 
+    html += relicPanelHtml(run);
     html += '<div class="combatant' + (ui.playerLunge ? ' player-lunge' : '') +
-      '" style="left:96px">' +
+      '" style="left:212px">' +
       shieldBadge(c.playerBlock) +
       '<div class="figure">' + figureSvg('player') + '</div>' +
       '<div class="nameplate"><div class="cname">The Ashwalker</div>' +
@@ -310,11 +442,14 @@
       var intent = AD.describeIntent(foe.intent, foe.str + run.difficulty.enemyDmg, foe.weak);
       var targetable = ui.selectedCard !== null && ui.selectedCard !== undefined;
       html += '<div class="combatant' + (foe.boss ? ' boss' : '') +
+        (c.enemies.length >= 3 ? ' many' : '') +
+        (foe.elite ? ' elite' : '') +
         (targetable ? ' targetable' : '') +
         (ui.hitIndex === i ? ' hit-flash' : '') +
         (ui.lungeIndex === i ? ' lunge' : '') +
         '" style="left:' + enemyLeft(i, c.enemies.length, foe.boss) + 'px"' +
         ' data-action="target-enemy" data-index="' + i + '">' +
+        (foe.elite ? '<div class="elite-crown">♛ ELITE</div>' : '') +
         '<div class="intent ' + intent.cls + '">' +
           '<span class="intent-icon">' + intent.icon + '</span>' +
           '<span class="intent-num">' + intent.num + '</span>' +
@@ -328,15 +463,16 @@
         statusChips(foeStatuses(foe)) + '</div></div>';
     });
     html += '</div>';
+    html += staticFxHtml(ui);
 
     if (ui.banner) html += '<div class="turn-banner">' + esc(ui.banner) + '</div>';
 
     var n = c.hand.length;
     var cards = c.hand.map(function (entry, i) {
       var mid = (n - 1) / 2;
-      var tx = Math.round((i - mid) * 122);
-      var rot = ((i - mid) * 4.6).toFixed(1);
-      var ty = Math.round(Math.abs(i - mid) * 13);
+      var tx = Math.round((i - mid) * 124);
+      var rot = ((i - mid) * 4.2).toFixed(1);
+      var ty = Math.round(Math.abs(i - mid) * 7);
       var playable = AD.canPlayCard(run, i);
       return cardHtml(entry, {
         style: '--tx:' + tx + 'px;--rot:' + rot + 'deg;--ty:' + ty + 'px;z-index:' + (10 + i),
@@ -351,6 +487,9 @@
     html += '<div class="hand-zone">' +
       '<div class="energy-orb"><div><div class="energy-num">' + c.energy + '/' + c.maxEnergy +
         '</div><div class="energy-label">Energy</div></div></div>' +
+      (c.cardsThisTurn >= 2
+        ? '<div class="combo-badge">COMBO ×' + c.cardsThisTurn +
+          '<span>cards this turn</span></div>' : '') +
       '<div class="pile draw-pile" data-action="view-pile" data-index="draw">' +
         '<div class="pile-stack">♨<div class="pile-count">' + c.drawPile.length + '</div></div>' +
         '<div class="pile-label">Draw Pile</div></div>' +
@@ -373,7 +512,7 @@
     var map = run.map;
     var reachable = AD.reachableFrom(map, run.currentNodeId);
     function pos(node) {
-      return { x: 76 + node.col * 121, y: 562 - node.row * 52 };
+      return { x: 72 + node.col * 124, y: 612 - node.row * 56 };
     }
     var lines = '';
     map.nodes.forEach(function (node) {
@@ -394,14 +533,17 @@
       var meta = AD.NODE_META[node.type];
       var cls = 'map-node' +
         (node.type === 'boss' ? ' boss-node' : '') +
+        (node.col >= 5 && node.type !== 'boss' ? ' label-left' : '') +
         (node.visited ? ' visited' : '') +
         (run.currentNodeId === node.id ? ' current' : '') +
         (reachable.indexOf(node.id) !== -1 ? ' reachable' : '');
       var action = reachable.indexOf(node.id) !== -1
         ? ' data-action="enter-node" data-index="' + node.id + '"' : '';
+      var label = (node.type === 'battle' ||
+          (node.row >= 9 && node.type !== 'boss')) ? '' :
+        '<div class="node-label">' + meta.label + '</div>';
       return '<div class="' + cls + '" style="left:' + p.x + 'px;top:' + p.y + 'px"' +
-        action + '>' + meta.icon +
-        '<div class="node-label">' + meta.label + '</div></div>';
+        action + '>' + meta.icon + label + '</div>';
     }).join('');
     var legend = ['battle', 'elite', 'rest', 'shop', 'event', 'boss'].map(function (t) {
       var m = AD.NODE_META[t];
@@ -414,7 +556,7 @@
       '<div class="map-sub">Choose your road. Every path ends at the throne.</div>' +
       '<div class="floor-tag"><div class="floor-num">' + run.floor + '</div>' +
         '<div class="floor-label">Floor</div></div>' +
-      '<div class="map-board"><svg class="links" viewBox="0 0 880 612">' + lines +
+      '<div class="map-board"><svg class="links" viewBox="0 0 888 660">' + lines +
         '</svg>' + nodes + '</div>' +
       '<div class="map-legend"><h3>The Road</h3>' + legend + '</div>' +
       '</div>';
@@ -560,6 +702,7 @@
   }
 
   AD.render = {
+    backdrop: backdropSvg,
     menu: menuHtml,
     combat: combatHtml,
     map: mapHtml,
